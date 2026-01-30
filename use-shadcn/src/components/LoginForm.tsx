@@ -2,12 +2,19 @@ import { useState } from "react"
 import axios from "axios" 
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
+import { useNavigate } from "react-router-dom"
+
 
 const LoginForm = () => {
+  const navigate = useNavigate()
+
+
   const [email, setEmail] = useState<string>("")
   const [password, setPassword] = useState<string>("")
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>("")
+
+
 const handleLogin = async () => {
   setError("")
 
@@ -41,7 +48,6 @@ const handleLogin = async () => {
 
   return (
     <div className="w-full max-w-md bg-white/15 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-8 space-y-6">
-
       <div className="text-center text-white">
         <p className="text-3xl font-extrabold">Hello!</p>
         <p className="text-3xl font-extrabold">Welcome Back</p>
@@ -93,7 +99,9 @@ const handleLogin = async () => {
 
       <div className="text-center text-sm text-gray-300">
         Don’t have an account?
-        <span className="text-white ml-1 cursor-pointer">
+        <span 
+        onClick={() => navigate("/register")}
+        className="text-white ml-1 cursor-pointer">
           Create Account
         </span>
       </div>

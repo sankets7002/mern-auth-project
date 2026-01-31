@@ -3,6 +3,8 @@ import axios from "axios"
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 import { useNavigate } from "react-router-dom"
+import { useAuth } from "../context/AuthContext"
+
 
 
 const LoginForm = () => {
@@ -13,6 +15,8 @@ const LoginForm = () => {
   const [password, setPassword] = useState<string>("")
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>("")
+  const { login } = useAuth()
+
 
 
 const handleLogin = async () => {
@@ -35,9 +39,9 @@ const handleLogin = async () => {
     )
 
     // save JWT token
-    localStorage.setItem("token", res.data.token)
+  login(res.data.token)
+  navigate("/dashboard")
 
-    alert("Login successful ✅")
 
   } catch (err: any) {
     setError(err.response?.data?.message || "Login failed")

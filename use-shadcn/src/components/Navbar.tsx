@@ -1,9 +1,13 @@
 import { Button } from "./ui/button"
 import { ChevronDown } from "lucide-react"
 import { useNavigate } from "react-router-dom"
+import { useAuth } from "../context/AuthContext"
+
 
 const Navbar = () => {
   const navigate = useNavigate() 
+  const { isAuthenticated, logout } = useAuth()
+
 
   return (
     <header className="fixed top-0 left-0 w-full z-30">
@@ -25,29 +29,28 @@ const Navbar = () => {
           {/* RIGHT */}
           <div className="flex items-center gap-6 text-sm font-medium">
 
-            <Button
-              variant="ghost"
-              className="text-white hover:bg-white/10 flex items-center gap-1"
-            >
-              English <ChevronDown className="h-4 w-4" />
-            </Button>
+            {!isAuthenticated ? (
+  <>
+    <div onClick={() => navigate("/")} className="cursor-pointer">
+      Sign In
+    </div>
 
-            {/* Sign In */}
-            <div
-              onClick={() => navigate("/")}
-              className="group cursor-pointer"
-            >
-              <span>Sign In</span>
-              <div className="h-0.5 w-4 bg-white mt-0.5 scale-x-0 group-hover:scale-x-100 transition origin-left" />
-            </div>
+    <Button onClick={() => navigate("/register")}>
+      Register
+    </Button>
+  </>
+) : (
+  <Button
+    onClick={() => {
+      logout()
+      navigate("/")
+    }}
+    className="bg-red-500 text-white"
+  >
+    Logout
+  </Button>
+)}
 
-            {/* Register */}
-              <Button
-              onClick={() => navigate("/register")}
-              className="rounded-full px-8 bg-white text-black hover:bg-white/90 hover:shadow-lg transition-all duration-200"
-            >
-              Register
-            </Button>
 
 
           </div>

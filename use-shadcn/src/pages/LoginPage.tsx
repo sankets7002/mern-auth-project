@@ -1,11 +1,8 @@
-import Navbar from "../components/Navbar"
 import LoginForm from "../components/LoginForm"
 
 const LoginPage = () => {
   return (
     <div className="relative h-screen w-full flex items-center justify-center md:justify-end pt-28 overflow-hidden">
-
-      <Navbar />
 
       {/* Background */}
       <div className="absolute inset-0 -z-10">

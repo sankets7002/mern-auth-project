@@ -1,5 +1,5 @@
 import { useState } from "react"
-import axios from "axios" 
+import api from "../api/axios" 
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 import { useNavigate } from "react-router-dom"
@@ -30,13 +30,11 @@ const handleLogin = async () => {
   setLoading(true)
 
   try {
-    const res = await axios.post(
-      "http://localhost:5000/api/auth/login",
-      {
-        email,
-        password
-      }
-    )
+const res = await api.post("/auth/login", {
+  email,
+  password,
+})
+
 
     // save JWT token
   login(res.data.token)
@@ -56,7 +54,7 @@ const handleLogin = async () => {
         <p className="text-3xl font-extrabold">Hello!</p>
         <p className="text-3xl font-extrabold">Welcome Back</p>
       </div>
-
+    
       <div className="space-y-4">
         <Input
           type="email"

@@ -4,12 +4,19 @@ const cors = require("cors")
 
 const app = express()
 
-app.use(cors())
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+)
+
 app.use(express.json())
 
-mongoose.connect("mongodb://127.0.0.1:27017/mern_auth")
+mongoose
+  .connect("mongodb://127.0.0.1:27017/mern_auth")
   .then(() => console.log("MongoDB connected"))
-  .catch(err => console.log(err))
+  .catch((err) => console.log(err))
 
 app.use("/api/auth", require("./routes/auth"))
 

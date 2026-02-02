@@ -1,7 +1,7 @@
 const DashboardPage = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center text-3xl font-bold">
-      Welcome to Dashboard 🚀
+    <div style={{ color: "red", fontSize: "32px", padding: "40px" }}>
+      DASHBOARD CONTENT IS RENDERING 🔥
     </div>
   )
 }

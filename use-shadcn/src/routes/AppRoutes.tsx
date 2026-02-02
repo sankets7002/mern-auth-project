@@ -18,9 +18,7 @@ const AppRoutes = () => {
   <Route
     path="/dashboard"
     element={
-      <ProtectedRoute>
         <DashboardPage />
-      </ProtectedRoute>
     }
   />
 </Route>

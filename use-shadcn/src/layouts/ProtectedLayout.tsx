@@ -1,19 +1,14 @@
-import { Navigate } from "react-router-dom"
+import { Navigate, Outlet } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
-import React from "react"
 
-type Props = {
-  children?: React.ReactNode
-}
-
-const ProtectedRoute = ({ children }: Props) => {
+const ProtectedRoute = () => {
   const { isAuthenticated } = useAuth()
 
   if (!isAuthenticated) {
     return <Navigate to="/" replace />
   }
 
-  return <>{children}</>
+  return <Outlet />
 }
 
 export default ProtectedRoute
